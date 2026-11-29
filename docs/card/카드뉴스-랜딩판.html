@@ -1,0 +1,181 @@
+<!--
+  카드뉴스 — 랜딩페이지 판. 다섯 장. 2026-11-29.
+
+  ★ 운전자보험 랜딩페이지(traffic-insurance.html)의 **색 · 그림 ·
+    문구를 그대로** 가져왔습니다. 광고를 보고 들어오신 분이
+    「같은 집이구나」 하고 바로 알아보게 하려는 것입니다.
+
+  가져온 것
+    색      insurance.css 의 :root 값 그대로 (b900~b50 · sun)
+    그림    assets/ins-3d-bank · coins, ins-doc-1, ins-art-bg-hero
+    문구    머리말 · 형사절차 · 보장 · 성공사례 · 맺음말에서 그대로
+    꾸밈    흰 상자, 금색 받침줄(.mk), 둥근 번호 알약
+
+  ★★ 한 벌로 두 크기가 나옵니다.
+        인스타 캐러셀  1080 × 1350
+        스레드         1080 × 1080
+      높이는 .card 의 --h 로 정합니다. 스크립트가 바꿔 가며 찍습니다.
+
+  ── 다섯 장 ────────────────────────────────────────────────
+    1  머리말 그대로 — 운전자보험만 가입되어 있으면! + 흰 상자
+    2  종합보험에 가입했어도, 형사 절차는 남습니다 (3D 아이콘 둘)
+    3  보장 셋 → 본인부담금 0원 + 단서
+    4  실제 판결문
+    5  변호사비 걱정 때문에 미루고 계십니까 + 프로필 링크
+
+  ⚠️⚠️ 지우면 안 되는 넷
+    · 1번과 3번의 단서 (특약·한도 / 음주·무면허·뺑소니·약물)
+    · 3번의 「본인부담금」 — 「0원」만 크게 쓰면 안 됩니다
+    · 4번의 「교통사고 **손해배상** 사건에서 받은 실제 판결입니다」
+      여섯 건은 다치신 분을 대리한 사건이지 가해자 방어가 아닙니다
+    · 4번의 「같은 결과를 약속드리는 것이 아닙니다」
+    (변호사법 제23조 제2항 제3호 · 제4호)
+
+  ⚠️ 5번의 「광고책임변호사 정호길」을 지우지 마십시오.
+
+  ⚠️ 판결문 칸의 높이는 --h 에서 글자 자리를 뺀 나머지입니다.
+     고정값으로 바꾸면 정사각형에서 넘칩니다.
+  ⚠️ 판결문의 object-fit 은 contain 이어야 합니다. cover 면
+     빨간 네모가 잘립니다. 그게 이 그림의 전부입니다.
+
+  ── 그림으로 뽑는 법 ───────────────────────────────────────
+      python3 -m http.server 8080 &
+      node docs/card/shot-lp.mjs
+-->
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>카드뉴스 — 랜딩페이지 판</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:P;src:url(../../vendor/pretendard-ksx1001.woff2) format('woff2');font-weight:45 930;font-display:block}
+:root{--b900:#072a6e;--b800:#0a3690;--b700:#1150bd;--b600:#1a67e0;--b500:#2f84f5;
+      --b100:#d9e8fe;--b50:#eaf2ff;--ink:#10203a;--ink2:#45587a;--sun:#ffd84d;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;background:#111}
+
+.card{position:relative;width:1080px;height:var(--h,1350px);overflow:hidden;color:var(--w);
+  display:flex;flex-direction:column;justify-content:center;padding:88px 76px}
+/* 랜딩페이지 머리말과 같은 하늘 */
+.sky{background:
+  radial-gradient(92% 58% at 50% 12%,var(--b600) 0%,var(--b800) 50%,var(--b900) 100%)}
+.sky::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(../../assets/ins-art-bg-hero.webp) center bottom/120% auto no-repeat;opacity:.30}
+.paper{background:var(--b50);color:var(--ink)}
+.deep{background:linear-gradient(168deg,var(--b700),var(--b900))}
+.in{position:relative;z-index:2}
+
+h1{font-size:112px;font-weight:900;letter-spacing:-.062em;line-height:1.06;word-break:keep-all}
+h1 .big{font-size:1.2em;color:var(--sun);text-shadow:0 6px 30px rgba(255,200,40,.42)}
+h1 .thin{display:block;margin-top:.14em;font-size:.56em;font-weight:800;
+  letter-spacing:-.05em;color:rgba(255,255,255,.96)}
+h2{font-size:84px;font-weight:900;letter-spacing:-.055em;line-height:1.2;word-break:keep-all}
+.kick{font-size:36px;font-weight:900;letter-spacing:-.03em;color:var(--sun);margin-bottom:26px}
+.paper .kick{color:var(--b700)}
+.lead{margin-top:34px;font-size:42px;font-weight:700;letter-spacing:-.035em;
+  line-height:1.5;word-break:keep-all;opacity:.95}
+.sun{color:var(--sun)} .blu{color:var(--b700)}
+/* 랜딩페이지의 금색 받침줄 */
+.mk{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 86%,transparent 86%)}
+.paper .mk{background:linear-gradient(transparent 60%,#ffe88a 60%,#ffe88a 88%,transparent 88%)}
+
+/* 흰 상자 — 랜딩페이지 그대로 */
+.claim{margin-top:44px;padding:48px 44px;border-radius:26px;background:rgba(255,255,255,.97);
+  color:var(--ink);box-shadow:0 26px 60px rgba(6,24,62,.4);text-align:center}
+.claim .b{font-size:76px;font-weight:900;letter-spacing:-.055em;color:var(--b700);line-height:1.1}
+.claim .b em{font-style:normal;font-size:1.4em;color:var(--b700);
+  border-bottom:10px solid var(--sun);padding-bottom:2px}
+.claim .c{margin-top:20px;font-size:42px;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.claim .n{margin-top:22px;padding-top:20px;border-top:2px solid #dbe6f7;
+  font-size:26px;font-weight:600;line-height:1.55;color:var(--ink2);word-break:keep-all}
+
+/* 3D 아이콘이 붙은 칸 */
+.rows{margin-top:40px;display:grid;gap:22px}
+.rows div{display:flex;align-items:center;gap:30px;padding:26px 34px;border-radius:24px;
+  background:rgba(255,255,255,.13)}
+.paper .rows div{background:#fff;box-shadow:0 10px 26px rgba(16,48,110,.10)}
+.rows img{width:92px;height:92px;flex:none;object-fit:contain}
+.rows b{font-size:50px;font-weight:900;letter-spacing:-.045em}
+.rows small{display:block;font-size:28px;font-weight:600;opacity:.72;letter-spacing:-.02em}
+
+.n3{margin-top:38px;display:grid;gap:18px}
+.n3 div{display:flex;align-items:center;gap:24px;padding:24px 32px;border-radius:999px;
+  background:rgba(255,255,255,.14);font-size:50px;font-weight:900;letter-spacing:-.045em}
+.n3 i{display:grid;place-content:center;width:62px;height:62px;flex:none;border-radius:50%;
+  background:var(--sun);color:var(--b800);font-style:normal;font-size:34px;font-weight:900}
+.zero{margin-top:30px;display:flex;align-items:baseline;gap:22px}
+.zero span{font-size:50px;font-weight:900;letter-spacing:-.045em}
+.zero b{font-size:176px;font-weight:900;letter-spacing:-.07em;line-height:1;color:var(--sun);
+  text-shadow:0 8px 40px rgba(255,200,40,.4)}
+.note{margin-top:30px;padding-top:24px;border-top:3px solid rgba(255,255,255,.32);
+  font-size:30px;font-weight:700;line-height:1.55;letter-spacing:-.025em;opacity:.9;word-break:keep-all}
+
+/*
+  ⚠️ 판결문 칸의 높이는 카드 높이(--h)에서 글자가 쓰는 자리를 뺀
+     나머지입니다. 고정값으로 두면 정사각형(1080)에서 177px 넘칩니다.
+     (2026-11-29 에 실제로 넘쳤습니다)
+  ⚠️ object-fit 은 contain 이어야 합니다. cover 로 두면 빨간 네모가
+     잘립니다. 빨간 네모가 이 그림의 전부입니다.
+*/
+.doc{margin-top:30px;height:calc(var(--h,1350px) - 690px);
+  border-radius:18px;overflow:hidden;background:#fff;
+  box-shadow:0 24px 54px rgba(0,0,0,.42)}
+.doc img{display:block;width:100%;height:100%;object-fit:contain}
+.cta{display:inline-block;align-self:flex-start;margin-top:44px;padding:32px 56px;
+  border-radius:999px;background:var(--sun);color:var(--ink);font-size:46px;font-weight:900;
+  letter-spacing:-.04em}
+.foot{position:absolute;left:76px;right:76px;bottom:54px;display:flex;z-index:3;
+  justify-content:space-between;font-size:27px;font-weight:800;letter-spacing:-.02em;opacity:.62}
+</style></head><body>
+
+<!-- 1 · 머리말 그대로 -->
+<div class="card sky" id="c1"><div class="in">
+  <h1><span class="big">운전자보험</span>만<br>가입되어 있으면!
+      <span class="thin">12대 중과실 교통사고</span></h1>
+  <div class="claim">
+    <p class="b">본인부담금 <em>0원</em></p>
+    <p class="c">합의금 · 벌금 · 변호사비용 보장</p>
+    <p class="n">가입하신 <b>특약과 한도</b> 안에서 정해집니다.<br>
+       음주 · 무면허 · 뺑소니 · 약물은 보장되지 않습니다.</p>
+  </div>
+</div><div class="foot"><span>법무법인 유일</span><span>넘겨 보세요 →</span></div></div>
+
+<!-- 2 · 형사절차 -->
+<div class="card paper" id="c2"><div class="in">
+  <p class="kick">01</p>
+  <h2>종합보험에 가입했어도,<br><span class="mk">형사 절차는 남습니다.</span></h2>
+  <div class="rows">
+    <div><img src="../../assets/ins-3d-bank.webp" alt=""><b>5년 이하 금고<small>자유형입니다</small></b></div>
+    <div><img src="../../assets/ins-3d-coins.webp" alt=""><b>2천만원 이하 벌금<small>재산형입니다</small></b></div>
+  </div>
+</div><div class="foot"><span>법무법인 유일</span><span>01 / 04</span></div></div>
+
+<!-- 3 · 보장 셋 + 0원 -->
+<div class="card deep" id="c3"><div class="in">
+  <p class="kick">02 · 운전자보험 보장</p>
+  <div class="n3">
+    <div><i>1</i>변호사비용</div><div><i>2</i>합의금</div><div><i>3</i>벌금</div>
+  </div>
+  <p class="zero"><span>본인부담금</span><b>0원</b></p>
+  <p class="note">가입하신 <b>특약과 한도</b> 안에서 정해집니다.
+     음주 · 무면허 · 뺑소니 · 약물은 보장되지 않습니다.</p>
+</div><div class="foot"><span>법무법인 유일</span><span>02 / 04</span></div></div>
+
+<!-- 4 · 실제 판결문 -->
+<div class="card sky" id="c4"><div class="in">
+  <p class="kick">03 · 실제 판결문</p>
+  <h2>법무법인 유일의<br><span class="sun">교통사고 성공사례</span></h2>
+  <div class="doc"><img src="../../assets/ins-doc-1.webp" alt=""></div>
+  <p class="note">교통사고 <b>손해배상</b> 사건에서 받은 실제 판결입니다.
+     같은 결과를 약속드리는 것이 아닙니다.</p>
+</div><div class="foot"><span>법무법인 유일</span><span>03 / 04</span></div></div>
+
+<!-- 5 · 마무리 -->
+<div class="card deep" id="c5"><div class="in">
+  <p class="kick">04</p>
+  <h2>변호사비 걱정 때문에<br>미루고 계십니까.</h2>
+  <p class="lead">그 비용은 이미 들어 두신<br>
+     <span class="mk" style="color:#fff"><b>운전자보험에서 나올 수 있습니다.</b></span><br>
+     증권을 보고 확인해 드립니다.</p>
+  <span class="cta">프로필 링크 ↗</span>
+</div><div class="foot"><span>법무법인 유일</span><span>광고책임변호사 정호길</span></div></div>
+
+</body></html>
