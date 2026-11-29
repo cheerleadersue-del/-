@@ -1,0 +1,109 @@
+<!--
+  릴스 틀 — 판결문 한 장으로 20초 영상 만들기
+  2026-11-28.
+
+  ★ 이 파일은 홈페이지에 보이는 쪽이 아닙니다. 영상을 뽑아내는
+    틀입니다. sitemap 에도 넣지 않았고 어디에서도 링크하지 않습니다.
+
+  ── 다른 판결문으로 바꾸실 때 ──────────────────────────────
+  ① 아래 <img src="...ins-doc-1.webp"> 에서 1 을 2~6 으로 바꿉니다
+  ② 자막 t2 · t3 · t4 · t5 의 글을 그 사건에 맞게 고칩니다
+  ③ t5 안의 사건번호를 그 판결문의 것으로 바꿉니다
+
+  ⚠️ 「교통사고 손해배상 사건에서 받은 실제 판결입니다」를 지우지
+     마십시오. 이 여섯 건은 다치신 분을 대리한 손해배상 사건이지
+     가해자를 변호한 형사사건이 아닙니다. 이 말을 빼면 입건되어
+     들어오신 분이 가해자 방어 성공으로 잘못 읽습니다.
+     (변호사법 제23조 제2항 제3호 — 소비자를 오인하게 하는 광고)
+
+  ⚠️ 「위 사례는 … 같은 결과를 약속드리는 것이 아닙니다」도
+     지우지 마십시오.
+
+  ⚠️ 끝의 「광고책임변호사 정호길」을 지우지 마십시오. 변협은
+     법무법인이 동영상으로 광고하면 광고책임변호사를 명시하라고
+     했습니다.
+
+  ── 영상으로 뽑는 법 ───────────────────────────────────────
+  docs/reel/README.md 를 보십시오. 명령 세 줄입니다.
+-->
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>릴스 틀 — 판결문</title>
+<!--
+  ⚠️ 검색에 잡히지 않게 막아 둡니다. 이건 영상을 뽑는 틀이지
+     의뢰인이 보는 쪽이 아닙니다. 검색 결과에 뜨면 어수선합니다.
+-->
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:P;src:url(../../vendor/pretendard-ksx1001.woff2) format('woff2');font-weight:45 930;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#072a6e;
+  font-family:P,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(90% 60% at 50% 18%,#1a67e0 0%,#0a3690 48%,#072a6e 100%)}
+
+/* 판결문 */
+.doc{position:absolute;left:50%;top:50%;width:860px;translate:-50% -50%;
+  border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);
+  opacity:0;transform:scale(1.0);
+  animation:docIn .9s 1.6s both, docZoom 9s 2.5s both, docOut .6s 16.4s both}
+.doc img{display:block;width:100%}
+@keyframes docIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes docZoom{from{transform:scale(1)}to{transform:scale(1.62) translateY(-108px)}}
+@keyframes docOut{to{opacity:0;transform:scale(1.6) translateY(-80px)}}
+
+/* 숫자가 나올 때 판결문을 덮는 막 — 흰 종이 위 금색 글씨는 안 읽힙니다 */
+.scrim{position:absolute;inset:0;background:
+  radial-gradient(70% 45% at 50% 42%,rgba(7,42,110,.93) 0%,rgba(7,42,110,.80) 55%,rgba(7,42,110,.60) 100%);
+  opacity:0;animation:pop .5s 13.5s both}
+
+/* 자막 공통 */
+.t{position:absolute;left:70px;right:70px;text-align:center;opacity:0;
+  font-weight:900;letter-spacing:-.05em;line-height:1.18;
+  text-shadow:0 10px 40px rgba(0,0,0,.55)}
+.show{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(34px) scale(.97)}
+               to{opacity:1;transform:none}}
+.hide{animation:fade .4s both}
+@keyframes fade{to{opacity:0;transform:translateY(-22px)}}
+.sun{color:#ffd84d}
+
+#t1{top:250px;font-size:84px;animation:pop .6s .25s both, fade .5s 2.0s both}
+#t2{top:1480px;font-size:70px;animation:pop .5s 4.6s both, fade .4s 7.4s both}
+#t3{top:1480px;font-size:64px;animation:pop .5s 7.6s both, fade .4s 10.6s both}
+#t4{top:1480px;font-size:92px;animation:pop .5s 10.8s both, fade .4s 13.4s both}
+#t5{top:820px;font-size:120px;animation:pop .6s 13.8s both, fade .4s 16.4s both}
+#t5 small{display:block;font-size:46px;font-weight:700;letter-spacing:-.03em;
+  margin-top:26px;color:rgba(255,255,255,.88)}
+
+/* 마지막 */
+.end{position:absolute;left:70px;right:70px;top:620px;text-align:center;opacity:0;
+  animation:pop .6s 16.9s both}
+.end b{display:block;font-size:76px;font-weight:900;letter-spacing:-.05em;line-height:1.24}
+.end .note{margin-top:40px;font-size:34px;font-weight:600;line-height:1.6;
+  letter-spacing:-.03em;color:rgba(255,255,255,.82)}
+.end .cta{display:inline-block;margin-top:56px;padding:30px 60px;border-radius:999px;
+  background:#fff;color:#0a3690;font-size:46px;font-weight:900;letter-spacing:-.04em}
+.credit{position:absolute;left:0;right:0;bottom:88px;text-align:center;
+  font-size:30px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.72);
+  opacity:0;animation:pop .5s 17.6s both}
+</style></head><body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="doc"><img src="../../assets/ins-doc-1.webp" alt=""></div>
+
+  <div class="scrim"></div>
+  <div class="t" id="t1">이건 <span class="sun">실제 판결문</span>입니다</div>
+  <div class="t" id="t2">오토바이 동승자가<br>대뇌를 다쳤습니다</div>
+  <div class="t" id="t3">상대방은 <span class="sun">“동승자도 잘못”</span><br>이라고 했습니다</div>
+  <div class="t" id="t4">그 주장은<br><span class="sun">배척됐습니다</span></div>
+  <div class="t" id="t5"><span class="sun">1억 7,283만원</span>
+    <small>서울중앙지방법원 2015가단5285870</small></div>
+
+  <div class="end">
+    <b>교통사고 <span class="sun">손해배상</span><br>사건에서 받은<br>실제 판결입니다</b>
+    <p class="note">위 사례는 개별 사건의 사실관계와 증거에 따른<br>결과이며, 같은 결과를 약속드리는 것이 아닙니다.</p>
+    <span class="cta">프로필 링크에서 보기</span>
+  </div>
+  <div class="credit">법무법인 유일 · 광고책임변호사 정호길</div>
+</div></body></html>
