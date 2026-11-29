@@ -1,0 +1,129 @@
+<!--
+  카드뉴스 짧은 판 — 넉 장. 2026-11-29.
+
+  ★ 여덟 장 판(카드뉴스-운전자보험.html)이 너무 길다는 말씀에
+    핵심만 넷으로 줄인 것입니다. 인스타와 스레드에 올립니다.
+
+  ★★ 한 벌로 두 크기가 나옵니다.
+        인스타 캐러셀  1080 × 1350 (4:5)
+        스레드         1080 × 1080 (정사각형)
+      스레드는 피드에서 세로로 긴 그림을 잘라 버립니다.
+      글자 크기는 **가로(1080)** 기준이라 두 크기에서 똑같이 보입니다.
+      내용은 짧은 쪽(1080)에 맞춰 짰습니다.
+
+  ⚠️ 높이는 .card 의 --h 로 정합니다. 스크립트가 바꿔 가며 찍습니다.
+     손으로 고치지 마십시오.
+
+  ── 넉 장 ──────────────────────────────────────────────────
+    1  종합보험 들었으니 괜찮다고요?        (훅)
+    2  12대 중과실이면 보험과 상관없이       (왜)
+    3  변호사비용·합의금·벌금 → 본인부담금 0원 + 단서
+    4  증권 한 장이면 확인됩니다            (마무리)
+
+  ⚠️⚠️ 3번 카드에서 지우면 안 되는 것 둘
+     · 「본인부담금」 — 「0원」만 크게 쓰면 사건 전체가 공짜라는
+       말로 읽힙니다
+     · 단서 두 줄 — 특약·한도 / 음주·무면허·뺑소니·약물
+     (변호사법 제23조 제2항 제4호)
+
+  ⚠️ 4번 카드의 「광고책임변호사 정호길」을 지우지 마십시오.
+
+  ── 그림으로 뽑는 법 ───────────────────────────────────────
+  docs/card/README.md 를 보십시오.
+-->
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>카드뉴스 — 운전자보험 (짧은 판)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:P;src:url(../../vendor/pretendard-ksx1001.woff2) format('woff2');font-weight:45 930;font-display:block}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;background:#222}
+
+/*
+  ★ 높이를 --h 로 둡니다. 스크립트가 1350(인스타) / 1080(스레드)로
+    바꿔 가며 찍습니다. 글자 크기는 **가로(1080)** 기준이라 두 크기에서
+    똑같이 보입니다. 내용은 짧은 쪽(1080)에 맞춰 짰습니다.
+*/
+.card{position:relative;width:1080px;height:var(--h,1350px);overflow:hidden;color:#fff;
+  display:flex;flex-direction:column;justify-content:center;padding:92px 84px}
+.blue{background:radial-gradient(92% 62% at 50% 14%,#1f6fe8,#0a3690 52%,#06245e)}
+.white{background:#f4f8ff;color:#10203a}
+.dark{background:linear-gradient(150deg,#101d36,#1b3056)}
+
+.kick{font-size:38px;font-weight:800;letter-spacing:-.03em;margin-bottom:30px;color:#ffd84d}
+.white .kick{color:#1150bd}
+h2{font-size:104px;font-weight:900;letter-spacing:-.06em;line-height:1.14;word-break:keep-all}
+h2.sm{font-size:88px}
+p.lead{margin-top:38px;font-size:44px;font-weight:700;letter-spacing:-.035em;
+  line-height:1.5;word-break:keep-all;opacity:.94}
+.sun{color:#ffd84d}
+.blu{color:#1150bd}
+
+.three{margin-top:36px;display:grid;gap:17px}
+.three div{display:flex;align-items:center;gap:26px;padding:25px 34px;border-radius:22px;
+  background:rgba(255,255,255,.14);font-size:52px;font-weight:900;letter-spacing:-.045em}
+.three i{display:grid;place-content:center;width:64px;height:64px;flex:none;border-radius:50%;
+  background:#ffd84d;color:#0a3690;font-style:normal;font-size:36px;font-weight:900}
+
+/*
+  ⚠️ 「0원」만 크게 쓰지 마십시오. 반드시 앞에 「본인부담금」이
+     붙어야 합니다. 「0원」만 있으면 사건 전체가 공짜라는 말로
+     읽힙니다. (변호사법 제23조 제2항 제4호)
+  ⚠️ 정사각형(1080)에서 이 카드가 가장 빠듯합니다. 키우지 마십시오.
+*/
+.zero{margin-top:18px;display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.zero span{font-size:52px;font-weight:900;letter-spacing:-.045em}
+.zero b{font-size:168px;font-weight:900;letter-spacing:-.07em;line-height:1}
+.note{margin-top:32px;padding-top:24px;border-top:3px solid rgba(255,255,255,.34);
+  font-size:33px;font-weight:700;line-height:1.55;letter-spacing:-.025em;
+  word-break:keep-all;opacity:.92}
+.white .note{border-top-color:rgba(16,32,58,.2);opacity:.78}
+
+.cta{display:inline-block;margin-top:50px;padding:32px 56px;border-radius:999px;
+  background:#ffd84d;color:#10203a;font-size:46px;font-weight:900;letter-spacing:-.04em;
+  align-self:flex-start}
+.foot{position:absolute;left:84px;right:84px;bottom:58px;display:flex;
+  justify-content:space-between;align-items:center;font-size:28px;font-weight:800;
+  letter-spacing:-.02em;opacity:.6}
+</style></head><body>
+
+<!-- 1. 훅 -->
+<div class="card blue" id="c1">
+  <p class="kick">교통사고 · 12대 중과실</p>
+  <h2>종합보험 들었으니<br><span class="sun">괜찮다고요?</span></h2>
+  <p class="lead">종합보험은 <b>민사</b>를 덮습니다.<br>형사는 따로 흘러갑니다.</p>
+  <div class="foot"><span>법무법인 유일</span><span>넘겨 보세요 →</span></div>
+</div>
+
+<!-- 2. 왜 -->
+<div class="card white" id="c2">
+  <p class="kick">01</p>
+  <h2 class="sm">12대 중과실이면<br><span class="blu">보험과 상관없이</span><br>형사 절차가 갑니다</h2>
+  <p class="lead">신호위반 · 중앙선 침범<br>속도위반 · 어린이보호구역 등</p>
+  <div class="foot"><span>법무법인 유일</span><span>01 / 03</span></div>
+</div>
+
+<!-- 3. 핵심 + 단서 -->
+<div class="card blue" id="c3">
+  <p class="kick">02 · 운전자보험이 있으시면</p>
+  <div class="three">
+    <div><i>1</i>변호사비용</div>
+    <div><i>2</i>합의금</div>
+    <div><i>3</i>벌금</div>
+  </div>
+  <p class="zero"><span>본인부담금</span><b class="sun">0원</b></p>
+  <p class="note">가입하신 <b>특약과 한도</b> 안에서 정해집니다.<br>
+     <b>음주 · 무면허 · 뺑소니 · 약물</b>은 보장되지 않습니다.</p>
+  <div class="foot"><span>법무법인 유일</span><span>02 / 03</span></div>
+</div>
+
+<!-- 4. 마무리 -->
+<div class="card dark" id="c4">
+  <p class="kick">03</p>
+  <h2>증권 한 장이면<br><span class="sun">확인됩니다</span></h2>
+  <p class="lead">어떤 특약에 드셨는지,<br>언제부터 보장되는지 보고 말씀드립니다.<br>상담료는 받지 않습니다.</p>
+  <span class="cta">프로필 링크 ↗</span>
+  <div class="foot"><span>법무법인 유일</span><span>광고책임변호사 정호길</span></div>
+</div>
+
+</body></html>
