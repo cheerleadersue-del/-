@@ -1,0 +1,100 @@
+<!--
+  인스타 스토리 전용 카드 — 두 장. 2026-11-29. 1080×1920.
+
+  ★ 피드 카드(4:5)를 스토리에 올리면 위아래가 휑하게 빕니다.
+    스토리는 세로가 훨씬 길어 따로 짭니다.
+
+  ★★ 위아래는 인스타 화면이 가립니다. 글은 가운데에만 둡니다.
+        위   약 250px — 프로필 사진 · 이름 · 시간
+        아래 약 380px — 답장 칸
+      그래서 .safe 가 top:250px · height:1290px 입니다.
+      이 값을 바꾸면 글이 가립니다.
+
+  ★ 아래쪽 점선 네모(.slot)는 **링크 스티커를 붙이실 자리**입니다.
+    스티커를 그 위에 올려 놓으시면 점선이 가려집니다.
+    인스타가 스티커를 그려 주므로 우리가 그릴 수는 없습니다.
+
+  ⚠️ 단서 두 줄을 지우지 마십시오.
+  ⚠️ 맨 아래 「광고책임변호사 정호길」을 지우지 마십시오.
+
+  ── 뽑는 법 ────────────────────────────────────────────────
+      python3 -m http.server 8080 &
+      node docs/card/shot-story.mjs
+  ── 올리는 법 ──────────────────────────────────────────────
+      docs/스토리-올리는-법.md
+-->
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>스토리 카드</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:P;src:url(../../vendor/pretendard-ksx1001.woff2) format('woff2');font-weight:45 930;font-display:block}
+:root{--b900:#072a6e;--b800:#0a3690;--b700:#1150bd;--b600:#1a67e0;--ink:#10203a;--sun:#ffd84d}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;background:#111}
+
+/*
+  스토리는 1080×1920. 그런데 위아래가 인스타 화면에 가립니다.
+    위   250px — 프로필 사진 · 이름 · 시간
+    아래 380px — 답장 칸 + 링크 스티커 자리
+  그래서 글은 가운데 1290px 안에만 둡니다.
+*/
+.st{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;
+  background:radial-gradient(96% 48% at 50% 22%,var(--b600),var(--b800) 52%,var(--b900))}
+.st::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:url(../../assets/ins-art-bg-hero.webp) center 78%/125% auto no-repeat;opacity:.26}
+.safe{position:absolute;left:84px;right:84px;top:250px;height:1290px;z-index:2;
+  display:flex;flex-direction:column;justify-content:center}
+
+.call{display:inline-block;align-self:flex-start;padding:20px 42px;border-radius:999px;
+  background:var(--sun);color:var(--b900);font-size:42px;font-weight:900;
+  letter-spacing:-.035em;margin-bottom:38px}
+h1{font-size:122px;font-weight:900;letter-spacing:-.065em;line-height:1.08;word-break:keep-all}
+h1 em{font-style:normal;color:var(--sun);text-shadow:0 6px 36px rgba(255,200,40,.45)}
+.paren{display:block;margin-top:24px;font-size:48px;font-weight:900;
+  letter-spacing:-.04em;color:var(--sun)}
+.n3{margin-top:44px;display:grid;gap:22px}
+.n3 div{display:flex;align-items:center;gap:26px;padding:28px 36px;border-radius:999px;
+  background:rgba(255,255,255,.15);font-size:56px;font-weight:900;letter-spacing:-.045em}
+.n3 i{display:grid;place-content:center;width:68px;height:68px;flex:none;border-radius:50%;
+  background:var(--sun);color:var(--b800);font-style:normal;font-size:38px;font-weight:900}
+.zero{margin-top:38px;display:flex;align-items:baseline;gap:24px}
+.zero span{font-size:54px;font-weight:900;letter-spacing:-.045em}
+.zero b{font-size:184px;font-weight:900;letter-spacing:-.07em;line-height:1;color:var(--sun);
+  text-shadow:0 8px 44px rgba(255,200,40,.4)}
+.note{margin-top:40px;padding-top:28px;border-top:3px solid rgba(255,255,255,.34);
+  font-size:32px;font-weight:700;line-height:1.56;letter-spacing:-.025em;opacity:.9;
+  word-break:keep-all}
+
+/* 링크 스티커를 붙이실 자리 — 그림에는 테두리만 보입니다 */
+.slot{position:absolute;left:150px;right:150px;bottom:214px;height:104px;z-index:2;
+  border:4px dashed rgba(255,255,255,.34);border-radius:999px;
+  display:grid;place-content:center;font-size:30px;font-weight:800;
+  letter-spacing:-.02em;color:rgba(255,255,255,.52)}
+.brand{position:absolute;left:0;right:0;bottom:120px;z-index:2;text-align:center;
+  font-size:28px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.6)}
+</style></head><body>
+
+<div class="st" id="s1">
+  <div class="safe">
+    <span class="call">교통사고 피의자이십니까</span>
+    <h1>변호사비용<br><em>0원</em><span class="paren">( 운전자보험 보장 )</span></h1>
+    <p class="note">가입하신 <b>특약과 한도</b> 안에서 정해집니다.<br>
+       음주 · 무면허 · 뺑소니 · 약물은 보장되지 않습니다.</p>
+  </div>
+  <div class="slot">↓ 여기에 링크 스티커를 붙이십시오</div>
+  <div class="brand">법무법인 유일 @mylawtalk1234 · 광고책임변호사 정호길</div>
+</div>
+
+<div class="st" id="s2">
+  <div class="safe">
+    <span class="call">운전자보험 보장 3가지</span>
+    <div class="n3"><div><i>1</i>변호사비용</div><div><i>2</i>합의금</div><div><i>3</i>벌금</div></div>
+    <p class="zero"><span>본인부담금</span><b>0원</b></p>
+    <p class="note">가입하신 <b>특약과 한도</b> 안에서 정해집니다.
+       음주 · 무면허 · 뺑소니 · 약물은 보장되지 않습니다.</p>
+  </div>
+  <div class="slot">↓ 여기에 링크 스티커를 붙이십시오</div>
+  <div class="brand">법무법인 유일 @mylawtalk1234 · 광고책임변호사 정호길</div>
+</div>
+
+</body></html>
