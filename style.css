@@ -6266,34 +6266,3 @@ body.no-scroll .head .burger i { background: var(--ink); }
   .band-ins-in { flex-direction: column; text-align: center; }
   .band-ins a  { width: 100%; justify-content: center; }
 }
-
-/* ---------- 면책인 사건의 띠 (나) — 2026-11-29 -------------------- */
-/*
-  음주 · 무면허 · 뺑소니 · 측정거부 · 보복운전 · 무보험 쪽에 들어갑니다.
-  이 사건들은 운전자보험이 **나오지 않습니다.**
-
-  ★ 색을 달리합니다. 파란 「혜택」 띠와 같은 색이면 들어오신 분이
-    보장되는 줄로 읽습니다. 어두운 남색으로 낮춰 「알려 드리는 말」로
-    보이게 했습니다.
-
-  ⚠️ 이 칸을 band-ins(가)와 같은 색으로 되돌리지 마십시오.
-*/
-.band-ins-b {
-  background: linear-gradient(100deg, #13233f, #1d3358);
-}
-
-.band-ins-b p b { color: #ffd84d; }
-
-/* 면책 띠의 단추는 테두리만. 「눌러서 혜택 받기」로 보이면 안 됩니다 */
-.band-ins-b a {
-  background: transparent;
-  color: #fff;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-}
-
-.band-ins-b a:hover,
-.band-ins-b a:focus-visible {
-  background: #fff;
-  color: #13233f;
-  border-color: #fff;
-}
