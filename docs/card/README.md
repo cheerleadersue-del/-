@@ -1,0 +1,166 @@
+# 카드뉴스 — 운전자보험 여덟 장
+
+인스타 캐러셀 · 네이버 블로그에 올리는 카드뉴스입니다.
+**1080×1350** (4:5). 인스타에서 가장 크게 보이는 비율입니다.
+
+---
+
+## ⚠️ 먼저 — AI 그림 도구로 만들지 마십시오
+
+카드뉴스는 **글자가 전부**인데, **AI 그림 도구는 한글을 반드시
+깨뜨립니다.** 「변호사비용」이 「변호사비욯」처럼 나옵니다.
+지난번 3D 아이콘 때와 같은 이유입니다.
+
+그래서 이렇게 나눕니다.
+
+| | 누가 |
+|---|---|
+| **글자** | 이 틀로 찍습니다 (한글이 안 깨집니다) |
+| **배경 그림** | AI 로 만들어도 됩니다 — 아래 프롬프트 |
+
+---
+
+## 여덟 장의 차례
+
+| | 바탕 | 내용 |
+|---|---|---|
+| 표지 | 파랑 | 운전자보험, 들어만 두셨습니까? |
+| 01 | 흰색 | 종합보험을 들었으니 괜찮다고요? |
+| 02 | 파랑 | 12대 중과실이면 보험과 상관없이 |
+| 03 | 흰색 | 운전자보험이 덮는 것 셋 |
+| 04 | 파랑 | **본인부담금 0원** + 단서 |
+| 05 | 남색 | ⚠ 음주 · 무면허 · 뺑소니 · 약물 |
+| 06 | 흰색 | 합의부터 하지 마세요 |
+| 07 | 파랑 | 증권 한 장이면 확인됩니다 |
+
+**파랑 → 흰색 → 파랑 → 흰색**으로 번갈아 둔 것은 손가락으로
+넘길 때 **장이 바뀌는 것이 보이게** 하려는 것입니다.
+
+---
+
+## 그림으로 뽑는 법 — 명령 세 줄
+
+저장소 맨 위에서 실행합니다.
+
+```bash
+python3 -m http.server 8080 &
+mkdir -p card-out
+node docs/card/shot.mjs
+```
+
+`card-out/` 에 `카드01.png` ~ `카드08.png` 가 생깁니다.
+
+글을 고치셨으면 **넘치는 카드가 있는지** 스크립트가 알려 줍니다.
+
+---
+
+## 글 고치는 법
+
+`카드뉴스-운전자보험.html` 안에 `id="c1"` 부터 `c8` 까지 여덟 칸이
+있습니다. **글만 고치시면 모양은 따라옵니다.**
+
+### ⚠️ 건드리면 안 되는 셋
+
+| 어디 | 무엇 | 까닭 |
+|---|---|---|
+| `c5` | 단서 두 줄 (특약·한도 / 음주·무면허·뺑소니) | 바로 위에 「본인부담금 0원」을 크게 적었습니다 |
+| `c6` | 이 장 자체 | 빠지면 전체가 과장광고가 됩니다 |
+| `c8` | 광고책임변호사 정호길 | 변협은 법무법인 광고에 명시를 요구합니다 |
+
+**셋 다 변호사법 제23조 제2항과 닿아 있습니다.**
+
+---
+
+# 배경 그림을 AI 로 만드실 때 — 프롬프트
+
+**글자를 넣지 마십시오.** 글자는 틀이 얹습니다.
+
+## ① 파랑 카드 배경 (표지 · 02 · 04 · 07)
+
+```
+A clean abstract background for a Korean legal service card news slide.
+
+- Deep blue gradient only: #072a6e to #1150bd to #1a67e0.
+- Very subtle, soft radial glow from the top center.
+- Faint geometric line patterns, extremely low contrast,
+  like a watermark. Barely visible.
+- NO text, letters, numbers or words anywhere.
+- NO people, NO cars, NO logos.
+- Flat, calm, professional. Not flashy.
+
+Vertical image, 4:5 ratio, high resolution.
+```
+
+## ② 흰 카드 배경 (01 · 03 · 06)
+
+```
+A clean abstract background for a Korean legal service card news slide.
+
+- Very light background: #f5f9ff to white.
+- One soft pale blue shape in a corner, #d9e8fe, low opacity.
+- Extremely minimal. Almost empty.
+- NO text, letters, numbers or words anywhere.
+- NO people, NO cars, NO logos.
+
+Vertical image, 4:5 ratio, high resolution.
+```
+
+## ③ 남색 경고 카드 배경 (05)
+
+```
+A serious, restrained background for a warning slide.
+
+- Dark navy gradient only: #13233f to #1d3358.
+- A single faint diagonal band of slightly lighter navy.
+- Sombre and quiet. Not alarming, not red.
+- NO text, letters, numbers or words anywhere.
+- NO people, NO warning signs, NO icons.
+
+Vertical image, 4:5 ratio, high resolution.
+```
+
+## ④ 작은 그림을 더하실 때 (선택)
+
+카드 한쪽에 작게 넣을 3D 아이콘입니다.
+**이미 `assets/ins-3d-*.webp` 에 아홉 개가 있으니** 그걸 쓰셔도 됩니다.
+
+```
+A single 3D rendered icon on a fully transparent background.
+
+- Soft 3D clay / glossy plastic render, rounded edges.
+- Colors ONLY: deep blue #1150bd, bright blue #2f84f5,
+  light blue #d9e8fe, white, small gold #ffd84d accents.
+- Lighting: one soft key light from the TOP-LEFT.
+- NO ground shadow. NO background. NO text or numbers.
+
+The icon is: <여기에 아래에서 고른 것을 적으십시오>
+```
+
+| 카드 | 이어 붙이실 말 |
+|---|---|
+| 01 | `a shield split in two halves` |
+| 03 | `a stack of gold and blue coins` |
+| 06 | `a handshake above a document` |
+| 07 | `an insurance policy certificate with a seal` |
+
+---
+
+## 받으신 배경을 넣는 법
+
+1. 그림을 `assets/card-bg-blue.webp` 처럼 저장소에 넣습니다
+2. 틀의 `.blue` `.white` `.dark` 에서
+   `background:` 를 `background:url(...) center/cover` 로 바꿉니다
+
+**저에게 그림을 보내 주시면 제가 넣어 드리겠습니다.**
+
+---
+
+## 올리실 때
+
+| | |
+|---|---|
+| 인스타 | 여덟 장을 **차례대로** 올리십시오 (캐러셀) |
+| 네이버 블로그 | 이어 붙여 한 장으로 만드셔도 됩니다 |
+| 첫 장 | 표지가 **썸네일**이 됩니다. 가장 중요합니다 |
+| 캡션 · 해시태그 | `docs/릴스-대본-10편.md` 의 것을 쓰시면 됩니다 |
+| 프로필 링크 | `?from=insta` 를 붙인 주소로 |
