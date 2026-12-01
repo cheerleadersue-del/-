@@ -623,8 +623,29 @@ const reduceMotion =
 
 const qList = $("#qList");
 
+/*
+  ⚠️ 2026-12-01 부터 질문과 답은 HTML 안에 이미 그려져 있습니다.
+     tools/faq-html.mjs 가 .js 의 questions 를 읽어 미리 박아 둡니다.
+
+     까닭. 네이버는 자바스크립트를 나중에 읽습니다. 가이드에 따르면
+     스크립트가 확보되지 않으면 정적인 HTML 을 먼저 색인하고,
+     재방문할 때 렌더링합니다. 전에는 HTML 에 빈 껍데기만 있어서
+     첫 수집에서 질문과 답을 통째로 놓쳤습니다.
+
+     그래서 아래는 **이미 있는 <li> 에 동작만 붙입니다.**
+     <li> 가 없으면(도구를 안 돌린 새 쪽) 전처럼 만들어 둡니다.
+
+     ★ .js 의 글을 고치셨으면 node tools/faq-html.mjs --write 를
+       돌리십시오. 안 돌리면 HTML 이 옛 글을 그대로 보여 줍니다.
+*/
 if (qList) {
-  const items = questions.map((item, i) => {
+  const already = [...qList.querySelectorAll(":scope > li.q-item")];
+
+  const items = already.length
+    ? already.map((li) => ({ li, head: li.querySelector(".q-head") }))
+    : questions.map((item, i) => buildItem(item, i));
+
+  function buildItem(item, i) {
     const li = el("li", "q-item");
     const open = i === 0;
 
@@ -642,6 +663,11 @@ if (qList) {
 
     li.classList.toggle("is-open", open);
     li.append(head, panel);
+    return { li, head };
+  }
+
+  for (const { li, head } of items) {
+    if (!head) continue;
 
     head.addEventListener("click", () => {
       const nowOpen = head.getAttribute("aria-expanded") !== "true";
@@ -657,11 +683,10 @@ if (qList) {
         head.setAttribute("aria-expanded", "true");
       }
     });
+  }
 
-    return { li, head };
-  });
-
-  qList.replaceChildren(...items.map((i) => i.li));
+  /* 도구를 안 돌린 쪽만 여기서 넣는다. 이미 있으면 건드리지 않는다. */
+  if (!already.length) qList.replaceChildren(...items.map((i) => i.li));
 }
 
 

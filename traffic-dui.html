@@ -452,7 +452,59 @@
         <h2 class="sec-title" id="qTitle">자주 묻는 것</h2>
       </header>
 
-      <ol class="q-list" id="qList"></ol>
+      <ol class="q-list" id="qList">
+      <!--
+        ⚠️ 손으로 고치지 마십시오. tools/faq-html.mjs 가 만든 것입니다.
+           글은 traffic-dui.js 에서 고치고 아래를 돌리십시오.
+               node tools/faq-html.mjs --write
+           까닭은 docs/교통사고-검색어-노출.md 5장에 있습니다.
+      -->
+        <li class="q-item is-open">
+          <button class="q-head" type="button" aria-expanded="true">
+            <span class="q-no">01</span>
+            <span class="q-tag">수치</span>
+            <span class="q-q">수치가 기준에 아슬아슬하게 걸립니다. 다툴 수 있습니까?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>다툴 여지가 있습니다. 특히 <b>측정 시각과 운전 시각이 차이 날 때</b>입니다.</p><p>혈중알코올농도는 음주 후 일정 시간 동안 올라갔다가 내려갑니다. 상승기에 측정되었다면 운전할 당시의 수치는 더 낮았을 수 있습니다.</p><p>최종 음주 시각, 음주량, 운전 시각, 측정 시각을 정확히 세워야 이 주장이 가능합니다. 기억에 의존하지 말고 영수증과 통화기록 같은 자료를 모아두시는 편이 좋습니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">02</span>
+            <span class="q-tag">절차</span>
+            <span class="q-q">측정 절차에 문제가 있으면 어떻게 됩니까?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>절차의 하자가 인정되면 그 측정 결과를 증거로 쓸 수 없게 되는 경우가 있습니다.</p><p>자주 문제되는 것은 <b>구강 내 잔류 알코올 제거</b>(물로 입 안을 헹구게 했는지), 충분한 <b>대기 시간</b>, 그리고 <b>채혈 요구권 고지</b>입니다.</p><p>확인하려면 단속 당시의 기록과 영상이 필요합니다. 보관 기간이 있어 빨리 요청해야 합니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">03</span>
+            <span class="q-tag">위험운전</span>
+            <span class="q-q">음주 사고면 무조건 특가법이 적용됩니까?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>아닙니다. 특정범죄가중법 제5조의11은 <b>‘음주의 영향으로 정상적인 운전이 곤란한 상태’</b>를 요건으로 합니다.</p><p>수치가 기준을 넘었다고 자동으로 이 상태가 인정되는 것은 아닙니다. 주행 궤적이 정상이었는지, 신호와 정지에 제대로 반응했는지, 사고 후 대응이 어땠는지를 함께 봅니다.</p><p>반대로 수치가 낮아도 주행 상태가 현저히 비정상이었다면 인정될 수 있습니다. 여기가 갈리면 법정형이 크게 달라지므로 가장 먼저 검토합니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">04</span>
+            <span class="q-tag">면허</span>
+            <span class="q-q">형사에서 선처받으면 면허도 살아납니까?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>아닙니다. 형사절차와 면허 행정처분은 <b>별개</b>입니다. 담당 기관도, 판단 기준도, 기한도 다릅니다.</p><p>형사에서 벌금으로 끝나도 면허는 취소될 수 있고, 그 반대도 있습니다. 두 절차를 따로 챙기셔야 합니다.</p><p>면허 처분을 다투려면 이의신청, 행정심판, 행정소송의 기한을 지켜야 합니다. 지나면 내용과 무관하게 다툴 수 없게 됩니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">05</span>
+            <span class="q-tag">양형</span>
+            <span class="q-q">무엇을 준비하면 형이 줄어듭니까?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>가장 크게 작용하는 것은 <b>동종 전력이 없다는 점</b>과 <b>피해자와의 합의</b>입니다.</p><p>그 다음이 재발 방지의 증거입니다. 음주치료 프로그램 이수, 차량 처분, 가족의 관리 계획 같은 것을 서면과 기록으로 남깁니다.</p><p>형식만 갖춘 자료는 오히려 진정성을 의심받습니다. 시작 시점이 이를수록, 이어진 기간이 길수록 자료가 두터워집니다.</p></div></div>
+        </li>
+      </ol>
 
       <p class="q-note">
         위 내용은 일반적인 절차 안내이며 개별 사건에 대한 법률 자문이 아닙니다.

@@ -2414,7 +2414,77 @@
         <h2 class="sec-title" id="qTitle">자주 묻는 것</h2>
       </header>
 
-      <ol class="q-list" id="qList"></ol>
+      <ol class="q-list" id="qList">
+      <!--
+        ⚠️ 손으로 고치지 마십시오. tools/faq-html.mjs 가 만든 것입니다.
+           글은 civil-medical.js 에서 고치고 아래를 돌리십시오.
+               node tools/faq-html.mjs --write
+           까닭은 docs/교통사고-검색어-노출.md 5장에 있습니다.
+      -->
+        <li class="q-item is-open">
+          <button class="q-head" type="button" aria-expanded="true">
+            <span class="q-no">01</span>
+            <span class="q-tag">시효</span>
+            <span class="q-q">언제까지 청구할 수 있나요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>두 갈래로 봅니다. <b>불법행위</b>로 보면 손해와 가해자를 <b>안 날로부터 3년</b>, 사고가 있었던 <b>날로부터 10년</b>입니다(민법 제766조).</p><p><b>진료계약을 지키지 않은 것</b>으로 구성하면 채권의 소멸시효인 <b>10년</b>이 적용됩니다(민법 제162조). 그래서 시간이 꽤 지난 사건은 이쪽으로 세우는 것이 안전합니다.</p><p>어느 쪽으로 구성하느냐에 따라 남은 기간이 달라집니다. "이미 늦었다"고 스스로 결론 내리지 마시고 사고 시점만 알려주시면 확인해 드립니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">02</span>
+            <span class="q-tag">입증</span>
+            <span class="q-q">병원 잘못을 제가 증명해야 하나요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>원칙적으로는 그렇습니다. <b>입증 책임이 환자 쪽에 있습니다.</b> 나쁜 결과가 생겼다는 사실만으로는 부족하고, 과실과 그 과실이 결과를 불러왔다는 연결고리를 함께 보여야 합니다.</p><p>다만 법원도 이것이 지나치게 가혹하다는 점을 인정하고 있습니다. 일반인의 상식에서 보아 과실로 보이는 행위가 있었고, 그 결과 사이에 <b>다른 원인이 끼어들 수 없었다는 사정</b>을 보이면 인과관계를 사실상 추정해 주는 법리가 있습니다.</p><p>그래서 의학적으로 완벽하게 증명하는 것이 아니라, <b>다른 원인을 하나씩 지워 나가는 방식</b>으로 접근합니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">03</span>
+            <span class="q-tag">기왕증</span>
+            <span class="q-q">원래 아팠던 곳이면 못 받나요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>받을 수 있습니다. 다만 <b>배상액이 줄어들 수 있습니다.</b></p><p>이전에 같은 부위를 치료받은 기록이 있으면 병원 쪽에서 "원래 있던 문제가 나빠진 것"이라고 다툽니다. 실제로 상대는 <b>10년치 진료기록을 사실조회</b>로 확보해 감액 사유를 찾습니다.</p><p>그래서 <b>기존 질환이 얼마나 기여했는지</b>와 <b>의료과실로 새로 더해진 손해가 무엇인지</b>를 갈라 세우는 일이 이 사건의 핵심 작업이 됩니다. 건강보험공단에서 발급받는 진료내역으로 먼저 확인합니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">04</span>
+            <span class="q-tag">기록</span>
+            <span class="q-q">진료기록은 어떻게 받나요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>환자 본인과 보호자는 <b>진료기록 사본을 청구할 수 있습니다.</b> 병원은 이에 응해야 합니다.</p><p>받으실 때 진료기록지만 받지 마시고 <b>검사 영상 원본, 판독지, 간호기록, 동의서</b>까지 빠짐없이 요청하십시오. 목록을 적어 가시는 편이 확실합니다.</p><p>병원이 미루거나 일부만 준다면 소송 전에 <b>사실조회와 문서송부촉탁</b>으로 확보하는 방법이 있습니다. 접속 기록까지 확인할 수 있는 경우도 있습니다. 시간이 지날수록 어려워지므로 먼저 하시는 것이 좋습니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">05</span>
+            <span class="q-tag">감정</span>
+            <span class="q-q">신체감정은 무엇인가요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>법원이 지정한 의사가 지금 몸 상태를 살펴 <b>후유장해가 어느 정도인지</b>를 판단하는 절차입니다. 여기서 나온 노동능력상실률이 배상액을 크게 좌우합니다.</p><p>그래서 <b>무엇을 물어볼지</b>가 중요합니다. 지금 상병명과 증상, 사고와의 관계, 장해의 정도, 증상이 굳어진 시점, 상실률, 실제 하시던 일과 동작, 앞으로의 치료비, 간병 필요 여부, 기왕증 기여도 — 이런 것을 빠짐없이 질의서에 넣어야 합니다.</p><p>여러 부위에 장해가 있으면 <b>과를 나누어</b> 신청합니다. 몸의 장해와 정신적 후유증이 함께 있으면 두 과에 동시에 맡기는 공동감정을 신청할 수 있습니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">06</span>
+            <span class="q-tag">성형</span>
+            <span class="q-q">성형수술 부작용도 의료사고인가요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>그렇습니다. 법이 말하는 의료사고에는 <b>진단 · 검사 · 치료 · 처방 · 조제</b>가 모두 들어갑니다. 성형외과 · 피부과의 수술과 시술도 그 안에 있습니다.</p><p>다만 <b>성형부작용이 생겼다는 것</b>과 <b>배상을 받을 수 있다는 것</b>은 다릅니다. 그 결과가 표준 진료를 했어도 생길 수 있는 <b>불가피한 합병증</b>인지, 아니면 주의의무나 설명의무를 어겨 생긴 <b>과실 후유증</b>인지를 먼저 가릅니다.</p><p>성형수술 부작용 사건에서 자주 다투는 것은 <b>시술 전후 사진</b>, <b>수술동의서에 적힌 설명의 범위</b>, 그리고 <b>동의서에 적힌 의사가 실제로 집도했는지</b>입니다. 신경 손상 · 괴사 · 비대칭 · 흉터처럼 겉으로 남는 것은 <b>추상장해</b>로도 함께 평가됩니다.</p><p>사진과 동의서, 진료기록을 그대로 가져오시면 어느 쪽에 해당하는지 보고 말씀드립니다.</p></div></div>
+        </li>
+        <li class="q-item">
+          <button class="q-head" type="button" aria-expanded="false">
+            <span class="q-no">07</span>
+            <span class="q-tag">설명</span>
+            <span class="q-q">동의서에 서명했으면 끝인가요?</span>
+            <span class="q-mark" aria-hidden="true"></span>
+          </button>
+          <div class="q-panel"><div class="q-inner"><p>아닙니다. 서명이 있다고 설명의무를 다한 것이 되지는 않습니다.</p><p>환자가 <b>그 시술의 위험을 충분히 알고 선택했는지</b>를 봅니다. 동의서가 아예 없었거나, 설명이 부족했거나, 잘못된 정보로 오인하게 만들었다면 설명의무 위반이 문제됩니다.</p><p>수술이나 시술처럼 몸에 들어가는 행위, 중대한 부작용이 생긴 경우, 여러 치료법 중에서 환자가 골라야 했던 경우에 주로 다투어집니다.</p><p>그때 무슨 설명을 들으셨는지 기억나는 대로 적어 두십시오. 동석하셨던 분이 있다면 그분의 기억도 함께 남겨 두십시오.</p></div></div>
+        </li>
+      </ol>
 
       <p class="q-note">
         위 내용은 일반적인 절차 안내이며 개별 사건에 대한 법률 자문이 아닙니다.
