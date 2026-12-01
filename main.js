@@ -327,6 +327,14 @@ const practices = [
     desc: "보험 처리와 형사 절차는 별개로 흘러갑니다. " +
           "합의와 공탁의 시기를 놓치면 되돌리기 어렵습니다.",
     tags: [
+      /*
+        2026-12-01 에 맨 앞에 넣었습니다. 사건의 시간 순서로 가장
+        먼저 오는 쪽이고, 「교통사고 경찰조사」로 찾는 분이 많습니다
+        (docs/교통사고-검색어-노출.md 4장 ③).
+        ⚠️ 이 칸은 모든 쪽의 메뉴에 깔립니다. 사이트 안에서 가장 센
+           링크 자리라, 검색엔진이 이 쪽을 중요하게 봅니다.
+      */
+      { name: "경찰 조사",       href: "traffic-investigation.html" },
       { name: "형사합의 · 공탁",  href: "traffic-settlement.html" },
       { name: "12대 중과실",     href: "traffic-negligence.html" },
       /*
