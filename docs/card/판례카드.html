@@ -52,12 +52,12 @@ body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;background:#111
 
 .kick{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--sun);margin-bottom:26px}
 .paper .kick{color:var(--b700)}
-h1{font-size:104px;font-weight:900;letter-spacing:-.065em;line-height:1.1;word-break:keep-all}
-h2{font-size:78px;font-weight:900;letter-spacing:-.055em;line-height:1.22;word-break:keep-all}
+h1{font-size:112px;font-weight:900;letter-spacing:-.065em;line-height:1.08;word-break:keep-all}
+h2{font-size:112px;font-weight:900;letter-spacing:-.065em;line-height:1.08;word-break:keep-all}
 em{font-style:normal;color:var(--sun)}
 .paper em{color:var(--b700)}
-.lead{margin-top:34px;font-size:40px;font-weight:700;letter-spacing:-.035em;
-  line-height:1.5;word-break:keep-all;opacity:.95}
+.lead{margin-top:34px;font-size:46px;font-weight:800;letter-spacing:-.035em;
+  line-height:1.45;word-break:keep-all;opacity:.95}
 
 /* 사건번호 — 판결 카드의 머리 */
 .case{display:inline-block;align-self:flex-start;padding:16px 34px;border-radius:999px;
@@ -66,29 +66,37 @@ em{font-style:normal;color:var(--sun)}
 .paper .case{background:var(--b100);border-color:var(--b600);color:var(--b800)}
 
 /* 원문 발췌 — 홈페이지의 .law-box 와 같은 꼴 */
-.quote{margin-top:6px;padding:34px 38px;background:rgba(255,255,255,.1);
-  border-left:8px solid var(--sun);font-size:36px;font-weight:600;line-height:1.62;
-  letter-spacing:-.03em;word-break:keep-all}
-.quote b{font-weight:900;color:var(--sun)}
-.paper .quote{background:#fff;border-left-color:var(--b600)}
-.paper .quote b{color:var(--b700)}
-.src{margin-top:20px;font-size:25px;font-weight:700;letter-spacing:-.02em;opacity:.72}
+/*
+  ⚠️ 원문 발췌는 **읽히는 글이 아닙니다.** 믿음을 주는 영수증입니다.
+     사람은 「사건번호가 적혀 있고 원문이 붙어 있다」는 것만 보고
+     넘어갑니다. 그래서 작게 둡니다.
+     여기를 키우면 카드가 안 읽힙니다. 키우지 마십시오.
+*/
+.quote{margin-top:auto;padding:26px 30px;background:rgba(255,255,255,.08);
+  border-left:6px solid rgba(255,216,77,.55);font-size:25px;font-weight:600;
+  line-height:1.52;letter-spacing:-.025em;word-break:keep-all;opacity:.82}
+.quote b{font-weight:900;opacity:1}
+.paper .quote{background:rgba(16,32,58,.045);border-left-color:var(--b600)}
+.quote .lab{display:block;margin-bottom:10px;font-size:21px;font-weight:900;
+  letter-spacing:.1em;color:var(--sun);opacity:.9}
+.paper .quote .lab{color:var(--b700)}
+.src{margin-top:14px;font-size:21px;font-weight:700;letter-spacing:-.02em;opacity:.55}
 
 /* ⚠️ 이 줄을 지우지 마십시오 — 성공사례 광고와 가르는 줄입니다 */
-.guard{margin-top:auto;padding-top:28px;border-top:3px solid rgba(255,255,255,.3);
-  font-size:27px;font-weight:700;line-height:1.5;letter-spacing:-.025em;opacity:.84;
+.guard{margin-top:24px;padding-top:24px;border-top:3px solid rgba(255,255,255,.3);
+  font-size:24px;font-weight:700;line-height:1.5;letter-spacing:-.025em;opacity:.7;
   word-break:keep-all}
 .paper .guard{border-top-color:rgba(16,32,58,.2);opacity:.7}
 
 .rows{margin-top:36px;display:grid;gap:18px}
-.row{display:flex;gap:22px;align-items:flex-start;font-size:38px;font-weight:800;
+.row{display:flex;gap:22px;align-items:center;font-size:46px;font-weight:900;
   letter-spacing:-.03em;line-height:1.42;word-break:keep-all}
-.row i{flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:var(--sun);
-  color:var(--b900);font-style:normal;font-size:30px;font-weight:900;
-  display:grid;place-items:center;margin-top:4px}
+.row i{flex:0 0 auto;width:62px;height:62px;border-radius:50%;background:var(--sun);
+  color:var(--b900);font-style:normal;font-size:34px;font-weight:900;
+  display:grid;place-items:center}
 .paper .row i{background:var(--b700);color:#fff}
 
-.end{margin-top:40px;font-size:34px;font-weight:800;letter-spacing:-.03em;
+.end{margin-top:42px;font-size:38px;font-weight:800;letter-spacing:-.03em;
   line-height:1.5;word-break:keep-all}
 .tag{margin-top:26px;font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--sun)}
 .paper .tag{color:var(--b700)}
@@ -99,25 +107,21 @@ em{font-style:normal;color:var(--sun)}
 
 <div class="card sky" id="a1"><div class="in">
   <p class="kick">교통사고 · 중상해</p>
-  <h1>의식이 없는 피해자.<br><em>배우자가 합의하면</em><br>될까요?</h1>
-  <p class="lead">
-    피해자는 의식이 없고, 법원이 배우자를 성년후견인으로 정했습니다.
-    배우자가 합의금을 받고 「처벌을 원하지 않는다」고 밝혔습니다.
-  </p>
-  <p class="guard">대법원이 2023년에 전원합의체로 답한 문제입니다. 다음 장에 있습니다.</p>
+  <h1>의식 없는 피해자.<br><em>배우자가 합의하면</em><br>될까요?</h1>
+  <p class="lead">합의금도 건넸습니다.</p>
+  <p class="guard">대법원이 2023년에 답했습니다 →</p>
 </div></div>
 
 <div class="card paper" id="a2"><div class="in">
   <span class="case">대법원 2023. 7. 17. 선고 2021도11126 전원합의체</span>
-  <h2>처벌불원은 <em>대신 할 수 없습니다</em></h2>
+  <h2>안 됩니다.</h2>
+  <p class="lead">처벌불원은 <em>피해자 본인</em>만 할 수 있습니다.</p>
   <div class="quote">
-    위 특례법 제3조 제2항에서 … 업무상과실치상죄는 <b>‘피해자의 명시적인
-    의사’</b>에 반하여 공소를 제기할 수 없도록 규정하여 문언상 그 처벌 여부가
-    <b>‘피해자’의 ‘명시적’인 의사</b>에 달려 있음이 명백하므로, 乙이 甲을
-    대신하여 처벌불원의사를 형성하거나 결정할 수 있다고 해석하는 것은
-    <b>법의 문언에 반한다</b>
+    <span class="lab">판결 원문</span>
+    乙이 甲을 대신하여 처벌불원의사를 형성하거나 결정할 수 있다고
+    해석하는 것은 <b>법의 문언에 반한다</b>
   </div>
-  <p class="src">【판시사항】 [2] 에서 발췌 · 국가법령정보센터 원문 · 2026-12-04 확인</p>
+  <p class="src">【판시사항】 [2] 발췌 · 국가법령정보센터 원문 · 2026-12-04</p>
   <p class="guard">
     공개된 대법원 판결입니다. 저희가 수행한 사건이 아닙니다.
   </p>
@@ -125,16 +129,12 @@ em{font-style:normal;color:var(--sun)}
 
 <div class="card deep" id="a3"><div class="in">
   <p class="kick">그래서 무슨 뜻인가</p>
-  <h2>합의금은 건네고<br>공소기각은 <em>못 받습니다</em></h2>
+  <h2>돈은 건네고<br><em>공소기각은 못 받습니다</em></h2>
   <div class="rows">
-    <div class="row"><i>1</i>피해자 본인이 의사능력을 가지고 밝혀야 합니다</div>
-    <div class="row"><i>2</i>성년후견인도 대신 밝힐 수 없습니다</div>
-    <div class="row"><i>3</i>가정법원의 허가를 받아도 마찬가지입니다</div>
+    <div class="row"><i>1</i>성년후견인도 안 됩니다</div>
+    <div class="row"><i>2</i>법원 허가를 받아도 안 됩니다</div>
   </div>
-  <p class="end">
-    중상해 사건에서 <em>누가 합의하느냐</em>가 결론을 바꿉니다.
-    합의서에 서명받기 전에 확인하셔야 합니다.
-  </p>
+  <p class="end"><em>누가 합의하느냐</em>를 서명 전에 확인하십시오.</p>
   <p class="tag">@mylawtalk1234 · 프로필 링크 ↗</p>
   <p class="fine">법무법인 유일 · 광고책임변호사 정호길 · 02-6254-8485</p>
 </div></div>
@@ -144,23 +144,20 @@ em{font-style:normal;color:var(--sun)}
 <div class="card sky" id="b1"><div class="in">
   <p class="kick">교통사고 · 종합보험</p>
   <h1>종합보험 들었는데<br><em>왜 기소됐습니까?</em></h1>
-  <p class="lead">
-    12대 중과실도 아니었습니다. 그런데 공소장이 왔습니다.
-    보험만 있으면 끝난다고 들었는데 왜 그럴까요.
-  </p>
-  <p class="guard">헌법재판소가 2009년에 바꿔 놓은 것이 있습니다. 다음 장에 있습니다.</p>
+  <p class="lead">12대 중과실도 아니었습니다.</p>
+  <p class="guard">헌법재판소가 2009년에 바꿔 놓았습니다 →</p>
 </div></div>
 
 <div class="card paper" id="b2"><div class="in">
   <span class="case">헌법재판소 2009. 2. 26. 2005헌마764 전원재판부</span>
-  <h2><em>중상해</em>는 다릅니다</h2>
+  <h2>피해자가<br><em>중상해</em>였습니다.</h2>
+  <p class="lead">중상해면 보험이 있어도 기소됩니다.</p>
   <div class="quote">
-    가해차량이 종합보험 등에 가입하였다는 이유로 … <b>무조건 면책되도록 한 것은
-    기본권침해의 최소성에 위반</b>된다 … 이 사건 법률조항은 과잉금지원칙에
-    위반하여 … 교통사고로 <b>중상해를 입은 피해자의 재판절차진술권을 침해</b>한
-    것이라 할 것이다.
+    <span class="lab">결정 원문</span>
+    종합보험 등에 가입하였다는 이유로 … <b>무조건 면책되도록 한 것은
+    기본권침해의 최소성에 위반</b>된다
   </div>
-  <p class="src">【결정요지】 1. 가. 에서 발췌 · 국가법령정보센터 원문 · 2026-12-04 확인</p>
+  <p class="src">【결정요지】 1. 가. 발췌 · 국가법령정보센터 원문 · 2026-12-04</p>
   <p class="guard">
     공개된 헌법재판소 결정입니다. 저희가 수행한 사건이 아닙니다.
   </p>
@@ -168,16 +165,12 @@ em{font-style:normal;color:var(--sun)}
 
 <div class="card deep" id="b3"><div class="in">
   <p class="kick">그래서 무슨 뜻인가</p>
-  <h2>보험으로 끝나는 사건과<br><em>아닌 사건</em>이 갈립니다</h2>
+  <h2>보험으로 끝나는 사건<br><em>아닌 사건</em></h2>
   <div class="rows">
-    <div class="row"><i>1</i>종합보험 + 12대 중과실 아님 + 중상해 아님 → 공소 못 합니다</div>
-    <div class="row"><i>2</i>피해자가 중상해 → 보험과 무관하게 기소됩니다</div>
-    <div class="row"><i>3</i>중상해는 진단 주수가 아니라 결과의 성질로 봅니다</div>
+    <div class="row"><i>1</i>중상해 아님 → 공소 못 합니다</div>
+    <div class="row"><i>2</i>중상해 → 보험과 무관하게 기소</div>
   </div>
-  <p class="end">
-    교통사고처리 특례법 제4조 제1항입니다.
-    <em>내 사건이 어느 쪽인지</em>부터 가려야 합니다.
-  </p>
+  <p class="end"><em>내 사건이 어느 쪽인지</em>부터 가려야 합니다.</p>
   <p class="tag">@mylawtalk1234 · 프로필 링크 ↗</p>
   <p class="fine">법무법인 유일 · 광고책임변호사 정호길 · 02-6254-8485</p>
 </div></div>
