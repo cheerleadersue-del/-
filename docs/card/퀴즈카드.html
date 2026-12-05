@@ -1,0 +1,194 @@
+<!--
+  퀴즈 카드 — 교통사고. 2026-12-05.
+
+  ★ 왜 퀴즈인가
+
+    체류시간이 긴 계정을 보면 짜임이 같습니다.
+      ① 궁금하게 만든다        (제목만 보고는 결말을 모른다)
+      ② 넘겨야 안다            → 체류시간
+      ③ 댓글에 자기 답을 쓴다   → 댓글 수
+      ④ 친구한테 보낸다        → 공유
+
+    블라인드 글을 퍼오는 계정이 이걸로 돕니다. 그런데 남의 글을
+    통째로 가져오는 것은 **저작권법 제28조의 「정당한 범위」를
+    넘습니다.** 인용은 내 글이 주(主)이고 남의 글이 종(從)이어야
+    하는데, 퍼온 글이 게시물의 전부면 주종이 뒤집힙니다.
+    법무법인이 할 수 있는 일이 아닙니다.
+
+    **퀴즈는 같은 짜임을 조문으로 만듭니다.** 소재가 법률이라
+    저작권이 없고, 답이 법 지식이라 저장됩니다.
+
+  ★ 짜임 — 한 벌 = 퀴즈 하나 = 석 장
+      1장  문제    큰 글자. 끝에 「O일까요, X일까요?」
+      2장  멈춤    「넘기기 전에 댓글에 O 또는 X」  ← 여기가 체류시간
+      3장  정답    조문 근거 + 상담
+
+  ⚠️ 문제는 **반드시 조문으로 답이 떨어지는 것**만 내십시오.
+     「사안에 따라 다릅니다」가 답인 문제를 내면 거짓말이 됩니다.
+     지금 세 벌은 모두 교특법 제3조 제2항 단서와 제4조 제1항에서
+     답이 그대로 나옵니다. 2026-12-05 에 국가법령정보센터 원문으로
+     확인했습니다.
+
+  ⚠️ 정답 카드의 조문 줄을 지우지 마십시오. 그 줄이 「우리가
+     지어낸 말이 아니다」를 보여 줍니다.
+
+  ⚠️ 숫자를 지어내지 마십시오. 「열에 아홉은 틀립니다」 같은 말은
+     근거가 없으면 쓸 수 없습니다. 2026-12-05 에 그렇게 적었다가
+     뺐습니다. 변호사법 제23조 제2항은 과장도 금지합니다.
+
+  ⚠️ 「해당하지 않습니다」로 끝내지 마십시오. 읽는 분이 「그럼
+     괜찮다」로 가져갑니다. 가 벌의 정답 카드에 「종합보험이 없거나
+     중상해면 그대로 기소됩니다」를 붙여 둔 까닭입니다.
+
+  ⚠️ 실제 사건을 문제로 만들지 마십시오. 의뢰인 사건은 비밀유지
+     의무이고, 바꿔 적어도 알아보는 사람이 있습니다.
+
+  ── 그림으로 뽑는 법 ───────────────────────────────────────
+      python3 -m http.server 8080 &
+      node docs/card/shot-quiz.mjs
+-->
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>퀴즈 카드 — 교통사고</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:P;src:url(../../vendor/pretendard-ksx1001.woff2) format('woff2');font-weight:45 930;font-display:block}
+:root{--b900:#072a6e;--b800:#0a3690;--b700:#1150bd;--b600:#1a67e0;--b100:#d9e8fe;
+      --b50:#eaf2ff;--ink:#10203a;--sun:#ffd84d;--red:#ff5a5a;--w:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:P,sans-serif;-webkit-font-smoothing:antialiased;background:#111;
+  display:flex;flex-wrap:wrap;gap:30px;padding:30px}
+.card{position:relative;width:1080px;height:var(--h,1350px);overflow:hidden;color:var(--w);
+  display:flex;flex-direction:column;justify-content:center;padding:84px 74px}
+/* 정사각형은 위아래 여백을 줄입니다 */
+@media (max-height:1100px){.card{padding:62px 74px}}
+.sky{background:radial-gradient(94% 56% at 50% 10%,var(--b600),var(--b800) 50%,var(--b900))}
+.dark{background:linear-gradient(170deg,#14223d,#070f1f)}
+.paper{background:var(--b50);color:var(--ink)}
+.in{position:relative;z-index:2;display:flex;flex-direction:column}
+
+.kick{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--sun);margin-bottom:28px}
+.paper .kick{color:var(--b700)}
+h1{font-size:96px;font-weight:900;letter-spacing:-.06em;line-height:1.14;word-break:keep-all}
+h2{font-size:126px;font-weight:900;letter-spacing:-.07em;line-height:1.02;word-break:keep-all}
+/*
+  ⚠️ 정사각형(1080×1080)이 세로로 빠듯합니다. 정답 카드에 줄을
+     더하시면 여기가 먼저 넘칩니다. shot-quiz.mjs 가 알려 줍니다.
+*/
+em{font-style:normal;color:var(--sun)}
+.paper em{color:var(--b700)}
+.ask{margin-top:40px;font-size:62px;font-weight:900;letter-spacing:-.045em;color:var(--sun)}
+.paper .ask{color:var(--b700)}
+
+/* 2장 — 멈추는 카드. 글자를 적게 두는 것이 핵심입니다 */
+.ox{display:flex;gap:40px;margin:48px 0 10px}
+.ox span{flex:1;display:grid;place-items:center;height:260px;border-radius:40px;
+  font-size:150px;font-weight:900;letter-spacing:-.04em}
+.ox .o{background:var(--sun);color:var(--b900)}
+.ox .x{background:rgba(255,255,255,.12);border:5px solid rgba(255,255,255,.4);color:var(--w)}
+.stop{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:1.35;word-break:keep-all}
+.hint{margin-top:34px;font-size:34px;font-weight:700;line-height:1.5;opacity:.72;
+  letter-spacing:-.03em;word-break:keep-all}
+
+/* 3장 — 정답 */
+.ans{display:inline-block;align-self:flex-start;padding:18px 48px;border-radius:999px;
+  font-size:54px;font-weight:900;letter-spacing:-.03em;margin-bottom:34px}
+.ans.o{background:var(--sun);color:var(--b900)}
+.ans.x{background:var(--red);color:#fff}
+.lead{margin-top:34px;font-size:46px;font-weight:800;letter-spacing:-.035em;
+  line-height:1.45;word-break:keep-all}
+/*
+  ⚠️ 조문 줄은 작게 둡니다. 읽히는 글이 아니라 「지어낸 말이
+     아니다」를 보여 주는 영수증입니다. 키우면 카드가 안 읽힙니다.
+*/
+.law{margin-top:38px;padding:24px 30px;background:rgba(255,255,255,.08);
+  border-left:6px solid rgba(255,216,77,.55);font-size:26px;font-weight:600;
+  line-height:1.5;letter-spacing:-.025em;word-break:keep-all;opacity:.85}
+.paper .law{background:rgba(16,32,58,.045);border-left-color:var(--b600)}
+.law b{font-weight:900}
+.tag{margin-top:40px;font-size:30px;font-weight:900;letter-spacing:-.02em;color:var(--sun)}
+.paper .tag{color:var(--b700)}
+.fine{margin-top:18px;font-size:24px;font-weight:600;opacity:.58;letter-spacing:-.02em}
+</style></head><body>
+
+<!-- ══════ 가. 제한속도 — 가장 많이 틀리는 문제 ══════ -->
+
+<div class="card sky" id="a1"><div class="in">
+  <p class="kick">교통사고 O X</p>
+  <h1>제한속도 <em>60</em>인 길에서<br><em>79</em>로 달리다<br>사람을 다치게 했습니다.</h1>
+  <p class="ask">12대 중과실일까요?</p>
+</div></div>
+
+<div class="card dark" id="a2"><div class="in">
+  <p class="stop">넘기기 전에<br>댓글에 <em>O</em> 또는 <em>X</em></p>
+  <div class="ox"><span class="o">O</span><span class="x">X</span></div>
+  <p class="hint">숫자를 다시 한번 보십시오.</p>
+</div></div>
+
+<div class="card paper" id="a3"><div class="in">
+  <span class="ans x">X 입니다</span>
+  <h2><em>1km</em>가<br>모자랍니다</h2>
+  <p class="lead">12대 중과실은 <em>20km 초과</em>부터입니다. 79는 19km 초과라 해당하지 않습니다.</p>
+  <p class="lead" style="margin-top:20px;font-size:34px;opacity:.82">다만 종합보험이 없거나 중상해면 그대로 기소됩니다.</p>
+  <div class="law">
+    <b>교통사고처리 특례법 제3조 제2항 단서 제3호</b><br>
+    … 제한속도를 <b>시속 20킬로미터 초과</b>하여 운전한 경우
+  </div>
+  <p class="tag">@mylawtalk1234 · 프로필 링크 ↗</p>
+  <p class="fine">법무법인 유일 · 광고책임변호사 정호길 · 02-6254-8485</p>
+</div></div>
+
+<!-- ══════ 나. 종합보험 ══════ -->
+
+<div class="card sky" id="b1"><div class="in">
+  <p class="kick">교통사고 O X</p>
+  <h1>종합보험에 들어 있고<br>12대 중과실도<br><em>아닙니다.</em></h1>
+  <p class="ask">그래도 기소될까요?</p>
+</div></div>
+
+<div class="card dark" id="b2"><div class="in">
+  <p class="stop">넘기기 전에<br>댓글에 <em>O</em> 또는 <em>X</em></p>
+  <div class="ox"><span class="o">O</span><span class="x">X</span></div>
+  <p class="hint">한 가지 경우가 남아 있습니다.</p>
+</div></div>
+
+<div class="card paper" id="b3"><div class="in">
+  <span class="ans o">O 입니다</span>
+  <h2>피해자가<br><em>중상해</em>면</h2>
+  <p class="lead">생명에 위험이 생기거나 불구 · 불치 · 난치가 되면 보험과 무관하게 기소됩니다.</p>
+  <div class="law">
+    <b>교통사고처리 특례법 제4조 제1항 제2호</b><br>
+    피해자가 신체의 상해로 인하여 <b>생명에 대한 위험이 발생하거나
+    불구가 되거나 불치 또는 난치의 질병이 생긴 경우</b>
+  </div>
+  <p class="tag">@mylawtalk1234 · 프로필 링크 ↗</p>
+  <p class="fine">법무법인 유일 · 광고책임변호사 정호길 · 02-6254-8485</p>
+</div></div>
+
+<!-- ══════ 다. 공소시효 ══════ -->
+
+<div class="card sky" id="c1"><div class="in">
+  <p class="kick">교통사고 O X</p>
+  <h1>교통사고로<br>사람을 다치게 했습니다.<br><em>공소시효</em>는?</h1>
+  <p class="ask">5년일까요, 7년일까요?</p>
+</div></div>
+
+<div class="card dark" id="c2"><div class="in">
+  <p class="stop">넘기기 전에<br>댓글에 <em>5</em> 또는 <em>7</em></p>
+  <div class="ox"><span class="o">5</span><span class="x">7</span></div>
+  <p class="hint">인터넷에 5년이라고 적힌 글이 많습니다.</p>
+</div></div>
+
+<div class="card paper" id="c3"><div class="in">
+  <span class="ans o">7년입니다</span>
+  <h2>장기가 <em>딱 5년</em>이라<br>그렇습니다</h2>
+  <p class="lead">5년은 장기가 5년 <em>미만</em>인 죄입니다. 교특법은 장기가 정확히 5년이라 한 칸 위입니다.</p>
+  <div class="law">
+    <b>형사소송법 제249조 제1항</b><br>
+    4. 장기 10년 미만의 징역 또는 금고에 해당하는 범죄에는 <b>7년</b><br>
+    5. 장기 5년 <b>미만</b>의 징역 또는 금고 … 에 해당하는 범죄에는 5년
+  </div>
+  <p class="tag">@mylawtalk1234 · 프로필 링크 ↗</p>
+  <p class="fine">법무법인 유일 · 광고책임변호사 정호길 · 02-6254-8485</p>
+</div></div>
+
+</body></html>
