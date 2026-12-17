@@ -525,6 +525,15 @@
               (139.150.65.141)를 가리키고 있어야 합니다. 넷리파이로 돌려
               301 을 걸면 제자리를 맴돕니다. netlify.toml 에 적어 두었습니다.
 
+           ★ 2026-12-17 — 주소를 https 에서 http 로 내렸습니다.
+              그 서버에 아직 SSL 인증서가 없어, https 로 걸어 두면
+              누르는 분에게 「연결이 비공개로 설정되어 있지 않습니다」
+              경고 화면이 먼저 뜹니다. 대부분 거기서 되돌아갑니다.
+              http 로 두면 그 화면 없이 바로 열립니다.
+              ⚠️ 그 서버에 SSL 이 깔리면 https 로 되돌리십시오.
+                 같은 주소가 쓰인 15쪽을 함께 고쳐야 합니다.
+                 절차는 docs/교통형사전문로펌-되살리기.md 에 있습니다.
+
            ⚠️ 배너가 통째로 하나의 링크입니다. 사진이든 글자든
               어디를 눌러도 열립니다. 안에 또 링크를 넣지 마십시오.
 
@@ -537,7 +546,7 @@
               있습니다. 주소는 href 에만 두었습니다.
       ==================================================================== -->
       <aside class="side-site" aria-label="법인이 따로 운영하는 교통사고 사건 전용 사이트">
-        <a class="side-site-link" href="https://xn--9d0bn3sz9bs7hu8jjtol6ch2g.com/"
+        <a class="side-site-link" href="http://xn--9d0bn3sz9bs7hu8jjtol6ch2g.com/"
            target="_blank" rel="noopener noreferrer">
 
           <span class="side-site-pic">
@@ -1037,7 +1046,7 @@
   "url": "https://yuillawfirm.com/",
   "sameAs": [
     "https://xn--v92b7yba019htmaza.com/",
-    "https://xn--9d0bn3sz9bs7hu8jjtol6ch2g.com/"
+    "http://xn--9d0bn3sz9bs7hu8jjtol6ch2g.com/"
   ],
   "image": "https://yuillawfirm.com/assets/og-cover.jpg",
   "logo": "https://yuillawfirm.com/assets/og-cover.jpg",
